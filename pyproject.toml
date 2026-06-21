@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devmentor"
+version = "0.1.0"
+description = "A learning helper agent scaffold built with FastAPI, LangGraph, Chroma, and SQLModel."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Devmentor Contributors" }
+]
+dependencies = [
+  "chromadb>=1.0.0",
+  "fastapi>=0.115.0",
+  "langgraph>=0.2.0",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.4.0",
+  "rich>=13.7.0",
+  "sqlmodel>=0.0.22",
+  "typer>=0.12.0",
+  "uvicorn[standard]>=0.30.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27.0",
+  "pytest>=8.3.0",
+  "ruff>=0.6.0"
+]
+
+[project.scripts]
+devmentor = "devmentor.cli.app:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+devmentor = ["prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+exclude = ["hello-agents"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
